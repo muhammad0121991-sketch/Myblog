@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Urishadiganlar — Bozor{% endblock %}
+
+{% block content %}
+	<section class="hero">
+		<h1 class="display-5">Urishadiganlar</h1>
+		<p class="lead">Admin panel orqali qo'shing — rasm va narx ko'rsatiladi.</p>
+	</section>
+
+	{% if fighters and fighters.count > 0 %}
+		<div class="grid">
+			{% for item in fighters %}
+				<div class="product-card">
+					{% if item.image %}
+						<img src="{{ item.image.url }}" alt="{{ item.name }}">
+					{% else %}
+						<img src="{% static 'images/placeholder.svg' %}" alt="no image">
+					{% endif %}
+					<h3>{{ item.name }}</h3>
+					<div class="meta">
+						<div class="price">{{ item.price }} so'm</div>
+					</div>
+					<p class="desc">{{ item.text|truncatechars:120 }}</p>
+				</div>
+			{% endfor %}
+		</div>
+	{% else %}
+		<div class="no-items">Hech qanday urishadigan topilmadi. Admin orqali qo'shing.</div>
+	{% endif %}
+{% endblock %}

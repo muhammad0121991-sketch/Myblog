@@ -1,0 +1,52 @@
+{% load static %}
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Onlayn Bozor{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <link rel="stylesheet" href="{% static 'css/white-theme.css' %}">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container" style="display:flex;align-items:center;gap:1rem">
+      <div style="font-weight:800">Bozor</div>
+      <nav class="nav-links">
+        <a href="/index/">Bosh sahifa</a>
+        <a href="/index/chikens/">Tovuq</a>
+        <a href="/index/roosters/">Horoz</a>
+        <a href="/index/eggs/">Tuhum</a>
+        <a href="/index/fighters/">Urishadiganlar</a>
+        <a href="/index/cars/">Mashinalar</a>
+        <a href="/index/car/">Grafik</a>
+      </nav>
+      <div style="margin-left:auto">
+        <a class="badge-chip" href="/salom/">Admin</a>
+      </div>
+    </div>
+  </header>
+
+  {% block hero %}
+  <div class="container">
+    <div class="hero-banner">
+      <div class="hero-copy">
+        <h1>Onlayn Ferma — Tovuq va Horozlar</h1>
+        <p>Yengil va toza yetkazib berish — fermaga mos mahsulotlar. Admin orqali qo'shing va rasm yuklang.</p>
+      </div>
+      <div class="hero-img">
+        <img src="{% static 'images/chicken.svg' %}" alt="chicken">
+      </div>
+    </div>
+  </div>
+  {% endblock %}
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container">© 2026 Onlayn Bozor — Hammasi toza va oq rangli dizayn</div>
+  </footer>
+</body>
+</html>

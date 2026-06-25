@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Mashinalar — Bozor{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h1 class="display-5">Mashinalar</h1>
+    <p class="lead">Savdo uchun mashinalarni ko'ring — admin orqali qo'shing.</p>
+  </section>
+
+  {% if cars and cars.count > 0 %}
+    <div class="grid">
+      {% for car in cars %}
+        <div class="product-card">
+          {% if car.image %}
+            <a href="{% url 'car_detail' car.id %}"><img src="{{ car.image.url }}" alt="{{ car.make }} {{ car.model }}"></a>
+          {% else %}
+            <a href="{% url 'car_detail' car.id %}"><img src="{% static 'images/placeholder.svg' %}" alt="no image"></a>
+          {% endif %}
+          <h3><a href="{% url 'car_detail' car.id %}">{{ car.make }} {{ car.model }}</a></h3>
+          <div class="meta">
+            <div class="price">{{ car.price }} so'm</div>
+          </div>
+          <p class="desc">{{ car.description|truncatechars:140 }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="no-items">Hech qanday mashina topilmadi. Admin orqali qo'shing.</div>
+  {% endif %}
+{% endblock %}

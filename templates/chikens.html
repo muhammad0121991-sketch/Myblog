@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Tovuq va Horoz — Bozor{% endblock %}
+
+{% block content %}
+	<section class="hero">
+		<h1 class="display-5">Tovuq va Horozlar</h1>
+		<p class="lead">Admin panel orqali qo'shing — rasm va narx ko'rsatiladi.</p>
+	</section>
+
+	{% if chikens and chikens.count > 0 %}
+		<div class="grid">
+			{% for item in chikens %}
+				<div class="product-card">
+					{% if item.image %}
+						<img src="{{ item.image.url }}" alt="{{ item.name }}">
+					{% else %}
+						<img src="{% static 'images/placeholder.svg' %}" alt="no image">
+					{% endif %}
+					<h3>{{ item.name }}</h3>
+					<div class="meta">
+						<div class="price">{{ item.price }} so'm</div>
+					</div>
+					<p class="desc">{{ item.text|truncatechars:120 }}</p>
+				</div>
+			{% endfor %}
+		</div>
+	{% else %}
+		<div class="no-items">Hech qanday tovuq yoki horoz topilmadi. Admin orqali qo'shing.</div>
+	{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+:root{
+  --accent:#0a58ca;
+  --accent-2:#0b5ed7;
+  --muted:#6c757d;
+  --bg:#ffffff;
+}
+/* Minimal overrides to enforce a clean white theme */
+body{ background:var(--bg); color:#111 }
+.navbar{ background:transparent; border-bottom-color:rgba(0,0,0,0.06) }
+.product-card{ background:#ffffff }
+.footer{ background:transparent }

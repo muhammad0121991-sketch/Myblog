@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ car.make }} {{ car.model }} — Mashina{% endblock %}
+
+{% block content %}
+  {% if car %}
+    <div class="product-card">
+      {% if car.image %}
+        <img src="{{ car.image.url }}" alt="{{ car.make }} {{ car.model }}">
+      {% endif %}
+      <h1>{{ car.make }} {{ car.model }} ({{ car.year }})</h1>
+      <div class="meta">
+        <div class="price">{{ car.price }} so'm</div>
+      </div>
+      <p class="desc">{{ car.description }}</p>
+      <p class="lead">Kilometraj: {{ car.mileage }} km</p>
+      <a href="#" class="badge-chip">Bog'lanish / Sotib olish</a>
+    </div>
+  {% else %}
+    <div class="no-items">Mashina topilmadi.</div>
+  {% endif %}
+{% endblock %}
