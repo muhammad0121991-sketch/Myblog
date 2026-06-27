@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Available Cars</h1>
+  <div class="grid">
+    {% for car in cars %}
+      <div class="card">
+        {% if car.image_url %}
+          <img src="{{ car.image_url }}" alt="{{ car.title }}">
+        {% else %}
+          <img src="https://via.placeholder.com/600x400?text=No+image" alt="no image">
+        {% endif %}
+        <h3>{{ car.title }}</h3>
+        <div class="muted">{{ car.make }} {{ car.model }} • {{ car.year }}</div>
+        <div class="price">${{ car.price }}</div>
+        <p class="muted">{{ car.description|truncatechars:120 }}</p>
+        <p><a href="{% url 'car_detail' car.pk %}">View details</a></p>
+      </div>
+    {% empty %}
+      <p>No cars listed yet. <a href="{% url 'car_create' %}">Add one</a>.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

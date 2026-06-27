@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Avtosalon</title>
+    <style>
+      body{font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif;margin:0;background:#f6f8fb;color:#1f2937}
+      .nav{background:linear-gradient(90deg,#0f172a,#0b1220);color:#fff;padding:16px}
+      .container{max-width:1000px;margin:28px auto;padding:0 16px}
+      a{color:inherit;text-decoration:none}
+      .brand{font-weight:700;font-size:20px}
+      .top-actions{float:right}
+      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+      .card{background:#fff;border-radius:10px;padding:14px;box-shadow:0 4px 18px rgba(15,23,42,0.06);overflow:hidden}
+      .card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+      .muted{color:#6b7280;font-size:14px}
+      .price{color:#0f172a;font-weight:700}
+      .btn{background:#0ea5a5;color:#fff;padding:8px 12px;border-radius:8px}
+      form label{display:block;margin-top:8px;font-weight:600}
+      input,textarea{width:100%;padding:8px;border-radius:6px;border:1px solid #e6eef4;margin-top:6px}
+    </style>
+  </head>
+  <body>
+    <div class="nav">
+      <div class="container">
+        <div class="brand"><a href="/">Avtosalon</a></div>
+        <div class="top-actions"><a class="btn" href="/cars/add/">Sell your car</a></div>
+        <div style="clear:both"></div>
+      </div>
+    </div>
+    <div class="container">
+      {% block content %}{% endblock %}
+    </div>
+  </body>
+</html>
